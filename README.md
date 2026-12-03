@@ -1,4 +1,9 @@
 # PenilaianSinyalWifi
+Sistem Penilaian Kualitas Sinyal WiFi/Jaringan — aplikasi console berbasis Java untuk menghitung rata-rata kekuatan sinyal (RSSI), mengategorikan kualitas sinyal, dan menganalisis stabilitas jaringan berdasarkan RSSI dan packet loss.
+
+Proyek UTS Perorangan — Mata Kuliah Algoritma Pemrograman, Program Studi Teknik Elektro.
+
+# Latar Belakang
 Perkembangan teknologi jaringan nirkabel (WiFi) telah menjadi bagian penting dalam infrastruktur komunikasi data modern, baik di lingkungan rumah, perkantoran, maupun industri. Kualitas sinyal WiFi sangat memengaruhi kestabilan koneksi, kecepatan transfer data, dan pengalaman pengguna secara keseluruhan. Dalam bidang Teknik Elektro, pemahaman terhadap kekuatan sinyal elektromagnetik — yang pada jaringan nirkabel direpresentasikan melalui parameter Received Signal Strength Indicator (RSSI) dalam satuan dBm — merupakan kompetensi dasar yang berkaitan langsung dengan materi propagasi gelombang, pengukuran, dan instrumentasi.
 
 Permasalahan yang sering muncul di lapangan adalah nilai RSSI yang bersifat teknis dan berbentuk angka negatif sulit diinterpretasikan secara langsung oleh pengguna awam maupun teknisi pemula. Sebagai contoh, nilai RSSI −45 dBm tidak secara otomatis memberi informasi apakah sinyal tersebut tergolong baik atau buruk tanpa adanya acuan kategori yang jelas. Selain itu, proses evaluasi kualitas jaringan umumnya memerlukan beberapa kali pengukuran pada titik yang berbeda, kemudian dirata-ratakan untuk memperoleh gambaran kondisi sinyal yang representatif. Apabila dilakukan secara manual, proses ini rentan terhadap kesalahan perhitungan dan memakan waktu, terutama ketika jumlah data pengukuran cukup banyak.

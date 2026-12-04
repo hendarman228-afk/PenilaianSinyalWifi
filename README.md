@@ -71,4 +71,53 @@ Selesai
 
 ## Flowchart
 
-<!-- TODO: tempel kode mermaid flowchart di sini -->
+### Flowchart Utama (Menu & Routing)
+
+flowchart TD
+    A([Mulai]) --> B[Tampilkan menu dan baca pilihan]
+    B --> C{Pilihan?}
+    C -->|1| D[Hitung rata-rata RSSI]
+    C -->|2| E[Analisis kondisi jaringan]
+    C -->|3| F[Tampilkan info program]
+    C -->|4| G([Selesai])
+    C -->|Lainnya| H[Tampilkan pesan error]
+    D --> B
+    E --> B
+    F --> B
+    H --> B
+
+### Flowchart Menu 1 - Hitung Rata-rata RSSI
+
+flowchart TD
+    A([Mulai]) --> B[Baca jumlah sampel n]
+    B --> C{n valid 1-20?}
+    C -->|Tidak| D[Tampilkan error jumlah data]
+    D --> B
+    C -->|Ya| E[total = 0, i = 1]
+    E --> F{i <= n?}
+    F -->|Ya| G[Baca RSSI]
+    G --> H{RSSI valid -100 s.d. 0?}
+    H -->|Tidak| I[Tampilkan error RSSI]
+    I --> G
+    H -->|Ya| J[total += RSSI, i += 1]
+    J --> F
+    F -->|Tidak| K[Hitung rata_rata = total / n]
+    K --> L[Tentukan kategori sinyal]
+    L --> M[Tampilkan rata_rata dan kategori]
+    M --> N([Selesai])
+
+
+### Flowchart Menu 2 - Analisis Kondisi Jaringan
+
+flowchart TD
+    A([Mulai]) --> B[Baca RSSI valid -100 s.d. 0]
+    B --> C[Baca packet loss valid 0-100]
+    C --> D{RSSI >= -60 AND packet_loss <= 5?}
+    D -->|Ya| E[status = Stabil]
+    D -->|Tidak| F{RSSI >= -70 AND packet_loss <= 15?}
+    F -->|Ya| G[status = Cukup stabil]
+    F -->|Tidak| H[status = Tidak stabil]
+    E --> I[Tampilkan RSSI, packet loss, status]
+    G --> I
+    H --> I
+    I --> J([Selesai])

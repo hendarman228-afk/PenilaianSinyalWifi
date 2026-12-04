@@ -75,7 +75,7 @@ Selesai
 
 ```mermaid
 flowchart TD
-    classDef default fill:#ffffff,stroke:#000000,color:#000000,font-family:"Times New Roman",Times,serif;
+    classDef default fill:#ffffff,stroke:#000000,color:#000000;
     A(["Mulai"]) --> B["Tampilkan menu utama"]
     B --> C[/"Baca pilihan pengguna"/]
     C --> D{"Pilihan?"}
@@ -95,7 +95,7 @@ flowchart TD
 
 ```mermaid
 flowchart TD
-    classDef default fill:#ffffff,stroke:#000000,color:#000000,font-family:"Times New Roman",Times,serif;
+    classDef default fill:#ffffff,stroke:#000000,color:#000000;
     A(["Mulai"]) --> B[/"Baca jumlah sampel n"/]
     B --> C{"n valid 1-20?"}
     C -->|"Tidak"| D[\"Tampilkan error jumlah data"\]
@@ -118,7 +118,7 @@ flowchart TD
 
 ```mermaid
 flowchart TD
-    classDef default fill:#ffffff,stroke:#000000,color:#000000,font-family:"Times New Roman",Times,serif;
+    classDef default fill:#ffffff,stroke:#000000,color:#000000;
     A(["Mulai"]) --> B[/"Baca nilai RSSI"/]
     B --> C{"RSSI valid -100 s.d. 0?"}
     C -->|"Tidak"| D[\"Tampilkan error RSSI"\]
@@ -137,4 +137,3 @@ flowchart TD
     L --> M
     M --> N(["Selesai"])
 ```
-

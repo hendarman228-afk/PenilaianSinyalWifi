@@ -73,51 +73,64 @@ Selesai
 
 ### Flowchart Utama (Menu & Routing)
 
+```mermaid
 flowchart TD
-    A([Mulai]) --> B[Tampilkan menu dan baca pilihan]
-    B --> C{Pilihan?}
-    C -->|1| D[Hitung rata-rata RSSI]
-    C -->|2| E[Analisis kondisi jaringan]
-    C -->|3| F[Tampilkan info program]
-    C -->|4| G([Selesai])
-    C -->|Lainnya| H[Tampilkan pesan error]
-    D --> B
+    A(["Mulai"]) --> B["Tampilkan menu utama"]
+    B --> C[/"Baca pilihan pengguna"/]
+    C --> D{"Pilihan?"}
+    D -->|"1"| E["Panggil HitungRataRataRSSI"]
+    D -->|"2"| F["Panggil AnalisisKondisiJaringan"]
+    D -->|"3"| G["Panggil TampilkanInfoProgram"]
+    D -->|"4"| H[\"Tampilkan pesan selesai"\]
+    D -->|"Lainnya"| I[\"Tampilkan pesan kesalahan"\]
+    H --> J(["Selesai"])
     E --> B
     F --> B
-    H --> B
+    G --> B
+    I --> B
+```
 
 ### Flowchart Menu 1 - Hitung Rata-rata RSSI
 
+```mermaid
 flowchart TD
-    A([Mulai]) --> B[Baca jumlah sampel n]
-    B --> C{n valid 1-20?}
-    C -->|Tidak| D[Tampilkan error jumlah data]
+    A(["Mulai"]) --> B[/"Baca jumlah sampel n"/]
+    B --> C{"n valid 1-20?"}
+    C -->|"Tidak"| D[\"Tampilkan error jumlah data"\]
     D --> B
-    C -->|Ya| E[total = 0, i = 1]
-    E --> F{i <= n?}
-    F -->|Ya| G[Baca RSSI]
-    G --> H{RSSI valid -100 s.d. 0?}
-    H -->|Tidak| I[Tampilkan error RSSI]
+    C -->|"Ya"| E["total = 0, i = 1"]
+    E --> F{"i <= n?"}
+    F -->|"Ya"| G[/"Baca nilai RSSI"/]
+    G --> H{"RSSI valid -100 s.d. 0?"}
+    H -->|"Tidak"| I[\"Tampilkan error RSSI"\]
     I --> G
-    H -->|Ya| J[total += RSSI, i += 1]
+    H -->|"Ya"| J["total = total + RSSI, i = i + 1"]
     J --> F
-    F -->|Tidak| K[Hitung rata_rata = total / n]
-    K --> L[Tentukan kategori sinyal]
-    L --> M[Tampilkan rata_rata dan kategori]
-    M --> N([Selesai])
-
+    F -->|"Tidak"| K["Hitung rata_rata = total / n"]
+    K --> L["Tentukan kategori sinyal"]
+    L --> M[\"Tampilkan rata_rata dan kategori"\]
+    M --> N(["Selesai"])
+```
 
 ### Flowchart Menu 2 - Analisis Kondisi Jaringan
 
+```mermaid
 flowchart TD
-    A([Mulai]) --> B[Baca RSSI valid -100 s.d. 0]
-    B --> C[Baca packet loss valid 0-100]
-    C --> D{RSSI >= -60 AND packet_loss <= 5?}
-    D -->|Ya| E[status = Stabil]
-    D -->|Tidak| F{RSSI >= -70 AND packet_loss <= 15?}
-    F -->|Ya| G[status = Cukup stabil]
-    F -->|Tidak| H[status = Tidak stabil]
-    E --> I[Tampilkan RSSI, packet loss, status]
-    G --> I
-    H --> I
-    I --> J([Selesai])
+    A(["Mulai"]) --> B[/"Baca nilai RSSI"/]
+    B --> C{"RSSI valid -100 s.d. 0?"}
+    C -->|"Tidak"| D[\"Tampilkan error RSSI"\]
+    D --> B
+    C -->|"Ya"| E[/"Baca nilai packet loss"/]
+    E --> F{"packet_loss valid 0-100?"}
+    F -->|"Tidak"| G[\"Tampilkan error packet loss"\]
+    G --> E
+    F -->|"Ya"| H{"RSSI >= -60 AND packet_loss <= 5?"}
+    H -->|"Ya"| I["status = Stabil"]
+    H -->|"Tidak"| J{"RSSI >= -70 AND packet_loss <= 15?"}
+    J -->|"Ya"| K["status = Cukup stabil"]
+    J -->|"Tidak"| L["status = Tidak stabil"]
+    I --> M[\"Tampilkan RSSI, packet loss, status"\]
+    K --> M
+    L --> M
+    M --> N(["Selesai"])
+```
